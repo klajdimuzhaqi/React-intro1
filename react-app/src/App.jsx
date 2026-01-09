@@ -3,6 +3,8 @@ import Sections from './Components/Sections';
 import Cards from './Components/Cards';
 import Hero from './Components/Hero';
 import './App.css'
+import Footer from './Components/Footer';
+
 
 const sectionItems = [
   { id: 'home', text: 'Home section' },
@@ -20,12 +22,17 @@ const cardItems = [
 
 function App() {
   return (
-    <>
+    <div className="d-flex flex-column min-vh-100">
       <MainNavbar />
-      <Hero />
-      <Sections items={sectionItems} />
-      <Cards items={cardItems} />
-    </>
+
+      <main className="flex-grow-1">
+        <Hero />
+        <Sections items={sectionItems} />
+        <Cards items={cardItems} />
+      </main>
+
+      <Footer />
+    </div>
   );
 }
 
